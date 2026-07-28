@@ -560,7 +560,7 @@ Section MapDefs.
     case m; trivial.
     exact (MapGet_M2_bit_0_1 a H m (M2 m1 m2)).
     intro H. rewrite (MapGet_M2_bit_0_0 a H m m'). case m. case m'. reflexivity.
-    intros a0 y. simpl in |- *. rewrite (Neven_not_double_plus_one a H a0). reflexivity.
+    intros a0 y. simpl in |- *. rewrite (Neven_not_double_plus_one a (Neven_true a H) a0). reflexivity.
     intros m1 m2. unfold makeM2 in |- *. rewrite MapGet_M2_bit_0_0. reflexivity.
     assumption.
     case m'. intros a0 y. simpl in |- *. elim (sumbool_of_bool (Neqb a0 (Ndiv2 a))). intro H0.

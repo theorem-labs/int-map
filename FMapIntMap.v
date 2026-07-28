@@ -118,9 +118,9 @@ Module MapIntMap <: S with Module E:=NUsualOrderedType.
   Lemma Empty_alt : forall m, Empty m <-> forall a, find a m = None.
   Proof.
   unfold Empty, MapsTo.
-  intuition.
+  intuition auto with *.
   generalize (H a).
-  destruct (find a m); intuition.
+  destruct (find a m); intuition auto with *.
   elim (H0 a0); auto.
   rewrite H in H0; discriminate.
   Qed.
@@ -466,16 +466,16 @@ Module MapIntMap <: S with Module E:=NUsualOrderedType.
   Proof.
   induction l. 
   simpl; auto.
-  intuition.
+  intuition auto with *.
   inversion H2.
   simpl; destruct a; intros.
   inversion_clear H.
   rewrite IHl; clear IHl; auto.
-  intuition.
+  intuition auto with *.
   red in H3.
   rewrite add_spec in H3; auto.
   destruct (E.eq_dec k0 k).
-  inversion_clear H3; subst; auto.
+  inversion_clear H3; subst; auto with *.
   right; apply find_2; auto.
   inversion_clear H3; auto.
   compute in H; destruct H.
@@ -483,8 +483,9 @@ Module MapIntMap <: S with Module E:=NUsualOrderedType.
   red; auto.
   destruct (E.eq_dec k0 k) as [H|H].
   subst.
-  destruct (H0 k); eauto.
-  red; eauto.
+  destruct (H0 k).
+  exists a; apply InA_cons_hd; compute; auto.
+  exists e; exact H3.
   right; apply add_2; unfold E.eq in *; auto.
   (* proof of precondition of IHl *)
   intros.
@@ -493,7 +494,7 @@ Module MapIntMap <: S with Module E:=NUsualOrderedType.
    destruct H.
    apply InA_eqA with (x,x0); eauto with *.
   apply (H0 x).
-  destruct H; exists x0; auto.
+  destruct H; exists x0; apply InA_cons_tl; auto.
   revert H3.
   unfold In.
   intros (e',He').
@@ -506,7 +507,7 @@ Module MapIntMap <: S with Module E:=NUsualOrderedType.
   intros. 
   unfold anti_elements.
   rewrite anti_elements_mapsto_aux; auto; unfold empty; auto.
-  intuition.
+  intuition auto with *.
   inversion H1.
   inversion 2.
   inversion H2.
