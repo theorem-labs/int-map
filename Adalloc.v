@@ -19,7 +19,13 @@ Require Import Fset.
 
 Section AdAlloc.
 
-  Variable A : Set.
+  (* [Map.v] declares [Variable A : Type], which forces the global constraint
+     [Set < MapDefs.u0], so a [Map] can never be coerced back into [Set].  This
+     section has to follow suit: with [A : Set], [ad_alloc_opt] is unusable on
+     maps of maps -- tree-automata's [preDTA = Map state] with [state = Map
+     prec_list] fails with "The term "state" has type "Type" while it is
+     expected to have type "Set"".  Nothing here needs [A] to be small. *)
+  Variable A : Type.
 
   (** Allocator: returns an address not in the domain of [m].
   This allocator is optimal in that it returns the lowest possible address,
